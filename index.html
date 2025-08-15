@@ -1,56 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lesson 10</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="first-square">
-      <div class="circle"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuse Hawaii - HVAC Estimation System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-snowflake"></i>
+                <h1>Fuse Hawaii</h1>
+            </div>
+            <p class="subtitle">HVAC Estimation System - Oahu, Hawaii</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2><i class="fas fa-home"></i> Property Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name:</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name">
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyAddress">Property Address:</label>
+                        <input type="text" id="propertyAddress" placeholder="Enter property address">
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyType">Property Type:</label>
+                        <select id="propertyType">
+                            <option value="residential">Residential</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="industrial">Industrial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="squareFootage">Square Footage:</label>
+                        <input type="number" id="squareFootage" placeholder="Enter square footage">
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Number of Bedrooms:</label>
+                        <input type="number" id="bedrooms" placeholder="Number of bedrooms">
+                    </div>
+                    <div class="form-group">
+                        <label for="bathrooms">Number of Bathrooms:</label>
+                        <input type="number" id="bathrooms" placeholder="Number of bathrooms">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-tools"></i> HVAC Requirements</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="serviceType">Service Type:</label>
+                        <select id="serviceType">
+                            <option value="new-installation">New Installation</option>
+                            <option value="replacement">System Replacement</option>
+                            <option value="repair">Repair Service</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="systemType">Preferred System Type:</label>
+                        <select id="systemType">
+                            <option value="split-system">Split System</option>
+                            <option value="package-unit">Package Unit</option>
+                            <option value="mini-split">Mini-Split</option>
+                            <option value="heat-pump">Heat Pump</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="efficiency">Efficiency Preference:</label>
+                        <select id="efficiency">
+                            <option value="standard">Standard (13-14 SEER)</option>
+                            <option value="high">High Efficiency (15-16 SEER)</option>
+                            <option value="premium">Premium (17+ SEER)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="zones">Number of Zones:</label>
+                        <input type="number" id="zones" value="1" min="1" max="8">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-dollar-sign"></i> Additional Services</h2>
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="ductwork" value="ductwork">
+                        <label for="ductwork">Ductwork Installation/Repair</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="thermostat" value="thermostat">
+                        <label for="thermostat">Smart Thermostat</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="air-purifier" value="air-purifier">
+                        <label for="air-purifier">Air Purification System</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="dehumidifier" value="dehumidifier">
+                        <label for="dehumidifier">Dehumidifier</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="warranty" value="warranty">
+                        <label for="warranty">Extended Warranty</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="maintenance-plan" value="maintenance-plan">
+                        <label for="maintenance-plan">Maintenance Plan</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-section">
+                <button id="generateEstimates" class="btn-primary">
+                    <i class="fas fa-calculator"></i> Generate Estimates
+                </button>
+                <button id="exportExcel" class="btn-secondary" disabled>
+                    <i class="fas fa-file-excel"></i> Export to Excel
+                </button>
+            </div>
+        </div>
+
+        <div id="estimatesContainer" class="estimates-container" style="display: none;">
+            <h2><i class="fas fa-clipboard-list"></i> Generated Estimates</h2>
+            <div id="estimatesList" class="estimates-list"></div>
+        </div>
     </div>
-    <div class="second-square">
-      <div class="circle"></div>
-      <div class="circle"></div>
-    </div>
-    <div class="third-square">
-      <div class="circle"></div>
-      <div class="circle"></div>
-      <div class="circle"></div>
-    </div>
-    <div class="fourth-square">
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-    </div>
-    <div class="fifth-square">
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-      <div class="col"><div class="circle"></div></div>
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-    </div>
-    <div class="sixth-square">
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-      <div class="col">
-        <div class="circle"></div>
-        <div class="circle"></div>
-        <div class="circle"></div>
-      </div>
-    </div>
-  </body>
+
+    <script src="script.js"></script>
+</body>
 </html>
